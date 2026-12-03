@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>平板車線上預約系統</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <h1 id="appTitle">平板車線上預約系統</h1>
+        <p id="appSubtitle" class="subtitle">免紙本・即時看空堂・避免撞期</p>
+      </div>
+      <div class="header-actions">
+        <span id="adminBadge" class="badge hidden">管理員模式</span>
+        <button id="btnBlocked" class="btn btn-outline hidden">🚫 不開放時段</button>
+        <button id="btnExport" class="btn btn-outline">📥 匯出 CSV</button>
+        <button id="btnAdmin" class="btn btn-primary">🔐 管理員登入</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="resourceTabs" class="tabs"></div>
+
+    <div class="week-nav">
+      <button id="btnPrevWeek" class="btn btn-outline">◀ 上一週</button>
+      <div class="week-label">
+        <strong id="weekRangeText"></strong>
+        <button id="btnToday" class="btn btn-small">回到本週</button>
+      </div>
+      <button id="btnNextWeek" class="btn btn-outline">下一週 ▶</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="schedule-table">
+        <thead>
+          <tr id="tableHeaderRow"></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>
+      參考自 <a href="https://github.io" target="_blank" rel="noopener">阿凱老師 #46 禮堂&專科教室&IPAD平板車預約系統</a> ｜
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub 原始碼</a>
+    </p>
+  </footer>
+
+  <!-- 預約彈窗 -->
+  <div id="bookingModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>📅 新增預約</h3>
+      <p id="bookingSlotInfo" class="info-text"></p>
+      <form id="bookingForm">
+        <label>預約教師姓名 *
+          <input type="text" id="inputName" required placeholder="例如：王小明" maxlength="20" />
+        </label>
+        <label>使用班級或用途（選填）
+          <input type="text" id="inputNote" placeholder="例如：五年二班 自然課" maxlength="40" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal('bookingModal')">取消</button>
+          <button type="submit" class="btn btn-primary">確認預約</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 管理員登入彈窗 -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>🔐 管理員登入</h3>
+      <p class="info-text">本機測試模式：輸入任意帳號密碼即可體驗管理員功能</p>
+      <form id="loginForm">
+        <label>管理員 Email
+          <input type="email" id="loginEmail" required placeholder="admin@school.edu.tw" />
+        </label>
+        <label>密碼
+          <input type="password" id="loginPassword" required placeholder="請輸入密碼" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal('loginModal')">取消</button>
+          <button type="submit" class="btn btn-primary">登入</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 不開放時段設定彈窗 -->
+  <div id="blockedModal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <h3>🚫 設定固定不開放時段（<span id="blockedResourceName"></span>）</h3>
+      <p class="info-text">勾選每週固定排課或保養時段，老師將無法預約這些格子：</p>
+      <div id="blockedGrid" class="blocked-grid"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeModal('blockedModal')">關閉</button>
+        <button type="button" id="btnSaveBlocked" class="btn btn-primary">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 秒撤銷提示 -->
+  <div id="undoToast" class="toast hidden">
+    <span>✅ 預約成功！</span>
+    <button id="btnUndo" class="btn btn-small btn-light">↩ 撤銷 (<span id="undoSec">5</span>s)</button>
+  </div>
+  <!-- 引入 Firebase SDK（雲端資料庫與管理員驗證） -->
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
